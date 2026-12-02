@@ -236,7 +236,7 @@ a {
 ================================= */
 
 .design .circle {
-    aspect-ratio: 1;
+    aspect-ratio: 1 / 1;
     position: absolute;
     border-radius: 50%;
     top: 50%;
@@ -255,22 +255,21 @@ a {
 }
 
 .circle:nth-child(2) {
-    /* UPDATED: new profile image */
-    background-image: url("my-image.jpeg");
+    /* UPDATED: new profile image (file name has a space, so %20) */
+    background-image: url("my%20image.jpeg");
     background-size: cover;
-    background-position: center;
+    background-position: center top;
     background-repeat: no-repeat;
+    background-color: #262525;
 
     width: 30rem;
     border: 0.8rem solid #ffffff;
 
+    /* Outer glow only, so the photo is not washed out */
     box-shadow:
         0 0 1rem #ffffff,
-        inset 0 0 1rem #ffffff,
         0 0 2rem #3877ff,
-        inset 0 0 2rem #3877ff,
-        0 0 4rem #3877ff,
-        inset 0 0 4rem #3877ff;
+        0 0 4rem #3877ff;
 
     z-index: 2;
 }
@@ -771,6 +770,7 @@ body.modal-open {
     .circle:nth-child(2) {
         width: 13rem;
         border-width: 0.5rem;
+        background-position: center top;
     }
 
     .btn-container {
@@ -779,107 +779,4 @@ body.modal-open {
 
     .btn-container a button {
         font-size: 0.85rem;
-        padding: 0.7rem 1rem;
-    }
-
-    .about-container {
-        padding: 3rem 1.5rem;
-        font-size: 0.95rem;
-    }
-
-    .about-container h1 {
-        font-size: 2.2rem;
-    }
-
-    .about-container h2 {
-        font-size: 1.4rem;
-    }
-
-    /* Education popup on mobile */
-
-    .education-overlay {
-        padding: 0.7rem;
-    }
-
-    .education-modal {
-        padding: 1.2rem;
-        max-height: 90vh;
-    }
-
-    .education-header h2 {
-        font-size: 1.6rem;
-    }
-
-    .education-header p {
-        font-size: 0.8rem;
-    }
-
-    .education-card {
-        gap: 0.8rem;
-        padding: 1rem;
-    }
-
-    .education-icon {
-        width: 40px;
-        height: 40px;
-        font-size: 1.1rem;
-    }
-
-    .education-info h3 {
-        font-size: 0.95rem;
-    }
-
-    .education-info p {
-        font-size: 0.8rem;
-    }
-
-    .education-meta {
-        flex-direction: column;
-        gap: 0.45rem;
-    }
-
-    .education-meta span {
-        font-size: 0.72rem;
-    }
-}
-
-
-/* ==============================
-   SMALL MOBILE SCREENS
-================================= */
-
-@media screen and (max-width: 380px) {
-
-    .navlist {
-        gap: 0.9rem;
-    }
-
-    .navlist li a {
-        font-size: 0.68rem;
-    }
-
-    .content h1 {
-        font-size: 2rem;
-    }
-
-    .circle:nth-child(2) {
-        width: 11rem;
-    }
-
-    .left-container {
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
-
-    .btn-container a button {
-        padding: 0.65rem 0.8rem;
-    }
-
-    .education-modal {
-        padding: 1rem;
-    }
-
-    .education-card {
-        padding: 0.8rem;
-    }
-}
+        padding:
