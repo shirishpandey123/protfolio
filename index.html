@@ -24,17 +24,16 @@
 
     <div class="protfolio-container">
 
-        <!-- Navigation Bar -->
+        <!-- NAVIGATION BAR -->
         <ul class="navlist">
 
             <li>
                 <a href="index.html" class="active">Home</a>
             </li>
 
+            <!-- Education Popup Trigger -->
             <li>
-                <a href="https://cgu-odisha.ac.in/" target="_blank" rel="noopener noreferrer">
-                    Education
-                </a>
+                <a href="#" id="educationLink">Education</a>
             </li>
 
             <li>
@@ -56,10 +55,10 @@
         </ul>
 
 
-        <!-- Left Container -->
+        <!-- LEFT CONTAINER -->
         <div class="left-container">
 
-            <!-- Social Media Icons -->
+            <!-- SOCIAL MEDIA ICONS -->
             <div class="icons">
 
                 <a href="https://github.com/shirishpandey123"
@@ -89,7 +88,7 @@
             </div>
 
 
-            <!-- Main Content -->
+            <!-- MAIN CONTENT -->
             <div class="content">
 
                 <p class="intro">
@@ -119,7 +118,7 @@
                 </p>
 
 
-                <!-- Action Buttons -->
+                <!-- ACTION BUTTONS -->
                 <div class="btn-container">
 
                     <a href="https://www.linkedin.com/in/shirish-pandey-a45a11335"
@@ -150,11 +149,11 @@
         </div>
 
 
-        <!-- Right Container -->
+        <!-- RIGHT CONTAINER -->
         <div class="right-container"></div>
 
 
-        <!-- Background Design -->
+        <!-- BACKGROUND DESIGN -->
         <div class="design">
 
             <div class="circle"></div>
@@ -164,6 +163,282 @@
         </div>
 
     </div>
+
+
+    <!-- =================================
+         EDUCATION POPUP
+    ================================== -->
+
+    <div class="education-overlay"
+         id="educationModal"
+         hidden>
+
+        <div class="education-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="educationTitle">
+
+
+            <!-- POPUP HEADER -->
+            <div class="education-header">
+
+                <div>
+
+                    <span class="education-label">
+                        MY ACADEMIC JOURNEY
+                    </span>
+
+                    <h2 id="educationTitle">
+                        Education
+                    </h2>
+
+                    <p>
+                        Building my foundation for the future.
+                    </p>
+
+                </div>
+
+
+                <button class="education-close"
+                        id="closeEducation"
+                        type="button"
+                        aria-label="Close education popup">
+
+                    &times;
+
+                </button>
+
+            </div>
+
+
+            <!-- COLLEGE -->
+            <div class="education-card college-card">
+
+                <div class="education-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+
+                <div class="education-info">
+
+                    <span class="education-status">
+                        CURRENTLY PURSUING
+                    </span>
+
+                    <h3>C. V. Raman Global University</h3>
+
+                    <p>
+                        B.Tech – Computer Science and Engineering
+                    </p>
+
+
+                    <div class="education-meta">
+
+                        <span>
+                            <i class="fa-regular fa-calendar"></i>
+                            2024 – 2028
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Bhubaneswar, Odisha
+                        </span>
+
+                    </div>
+
+
+                    <div class="education-score">
+                        CGPA: 8.21
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CLASS XII -->
+            <div class="education-card">
+
+                <div class="education-icon">
+
+                    <i class="fa-solid fa-school"></i>
+
+                </div>
+
+
+                <div class="education-info">
+
+                    <span class="education-status">
+                        HIGHER SECONDARY
+                    </span>
+
+                    <h3>Udai Pratap Public School</h3>
+
+                    <p>Class XII</p>
+
+
+                    <div class="education-meta">
+
+                        <span>
+                            <i class="fa-regular fa-calendar"></i>
+                            2022 – 2024
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Varanasi, Uttar Pradesh
+                        </span>
+
+                    </div>
+
+
+                    <div class="education-score">
+                        CGPA: 8.0
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CLASS X -->
+            <div class="education-card">
+
+                <div class="education-icon">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                </div>
+
+
+                <div class="education-info">
+
+                    <span class="education-status">
+                        SECONDARY EDUCATION
+                    </span>
+
+                    <h3>Ambition Academy</h3>
+
+                    <p>Class X</p>
+
+
+                    <div class="education-meta">
+
+                        <span>
+                            <i class="fa-regular fa-calendar"></i>
+                            2020 – 2022
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Varanasi, Uttar Pradesh
+                        </span>
+
+                    </div>
+
+
+                    <div class="education-score">
+                        CGPA: 8.5
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- POPUP FOOTER -->
+            <div class="education-footer">
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+                Always learning. Always growing.
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         EDUCATION POPUP JAVASCRIPT
+    ================================== -->
+
+    <script>
+
+        // Get HTML elements
+
+        const educationLink = document.getElementById("educationLink");
+
+        const educationModal = document.getElementById("educationModal");
+
+        const closeEducation = document.getElementById("closeEducation");
+
+
+        // OPEN EDUCATION POPUP
+
+        educationLink.addEventListener("click", function(event) {
+
+            event.preventDefault();
+
+            educationModal.hidden = false;
+
+            document.body.classList.add("modal-open");
+
+            closeEducation.focus();
+
+        });
+
+
+        // CLOSE USING CLOSE BUTTON
+
+        closeEducation.addEventListener("click", function() {
+
+            educationModal.hidden = true;
+
+            document.body.classList.remove("modal-open");
+
+            educationLink.focus();
+
+        });
+
+
+        // CLOSE WHEN CLICKING OUTSIDE POPUP
+
+        educationModal.addEventListener("click", function(event) {
+
+            if (event.target === educationModal) {
+
+                educationModal.hidden = true;
+
+                document.body.classList.remove("modal-open");
+
+                educationLink.focus();
+
+            }
+
+        });
+
+
+        // CLOSE USING ESCAPE KEY
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape" && !educationModal.hidden) {
+
+                educationModal.hidden = true;
+
+                document.body.classList.remove("modal-open");
+
+                educationLink.focus();
+
+            }
+
+        });
+
+    </script>
 
 </body>
 
